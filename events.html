@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - H/Debarawewa Central College Innovation Association</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #212529;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #4361ee;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo i {
+            color: #f72585;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #212529;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f72585;
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 8px;
+            background: #f0f0f0;
+            padding: 6px;
+            border-radius: 8px;
+        }
+
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn.active {
+            background: #4361ee;
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #212529;
+        }
+
+        .section {
+            padding: 80px 30px;
+            background: white;
+        }
+
+        .section.hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f0e6ff 100%);
+            text-align: center;
+        }
+
+        .section.hero h1 {
+            color: #4361ee;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .section.hero p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .section h2 {
+            color: #4361ee;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .event-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #4361ee 0%, #f72585 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .event-content {
+            padding: 25px;
+        }
+
+        .event-date {
+            color: #f72585;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .event-time {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .event-location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .event-attendees {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .event-card h3 {
+            color: #212529;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .event-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #4361ee;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.95rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #3a0ca3;
+            transform: translateY(-2px);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 30px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .btn-white {
+            background: white;
+            color: #4361ee;
+        }
+
+        .btn-white:hover {
+            background: #f0f0f0;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #212529 0%, #000 100%);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #4cc9f0;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-section a {
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4361ee;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #f72585;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .section.hero h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Innovation Club</span>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="store.html">Store</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="language-switcher">
+                    <button class="lang-btn active" onclick="switchLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="switchLanguage('si')">සි</button>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="section hero">
+        <div class="container">
+            <h1 id="pageTitle">Upcoming Events</h1>
+            <p id="pageDesc">Join us for exciting workshops, tech talks, and innovation challenges</p>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="section">
+        <div class="container">
+            <div class="events-grid" id="eventsGrid">
+                <!-- Events will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 id="ctaTitle">Don't Miss Out!</h2>
+            <p id="ctaText">Subscribe to our newsletter to get updates about upcoming events and exclusive offers.</p>
+            <button class="btn btn-white" id="ctaBtn">Subscribe Now</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Home</h3>
+                    <p>H/Debarawewa Central College Innovation Association - Empowering students to innovate and create.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 id="footerAbout">About</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Achievements</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 id="footerContact">Contact</h3>
+                    <p>📍 Debarawewa, Sri Lanka</p>
+                    <p>📞 +94 (0) XXX XXXXXX</p>
+                    <p>📧 info@innovation.lk</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p id="copyright">© 2024 H/Debarawewa Central College Innovation Association. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLanguage = 'en';
+
+        const events = {
+            en: [
+                {
+                    title: 'Tech Workshop: AI & Machine Learning',
+                    date: 'December 15, 2024',
+                    time: '2:00 PM - 4:00 PM',
+                    location: 'Innovation Lab',
+                    attendees: 45,
+                    description: 'Learn the basics of AI and Machine Learning from industry experts. This hands-on workshop will cover fundamental concepts and practical applications.',
+                    emoji: '📚'
+                },
+                {
+                    title: 'Innovation Challenge 2024',
+                    date: 'December 22, 2024',
+                    time: '9:00 AM - 5:00 PM',
+                    location: 'Main Auditorium',
+                    attendees: 120,
+                    description: 'Showcase your innovative ideas and compete for prizes. Teams will present their projects to a panel of judges from leading tech companies.',
+                    emoji: '🏆'
+                },
+                {
+                    title: 'Tech Talk: Future of Technology',
+                    date: 'January 10, 2025',
+                    time: '3:00 PM - 4:30 PM',
+                    location: 'Seminar Hall',
+                    attendees: 80,
+                    description: 'Industry leaders discuss emerging technologies and their impact on society. Q&A session included.',
+                    emoji: '💬'
+                },
+                {
+                    title: 'Web Development Workshop',
+                    date: 'January 20, 2025',
+                    time: '2:00 PM - 4:00 PM',
+                    location: 'Computer Lab',
+                    attendees: 35,
+                    description: 'Build modern web applications using React and Node.js. Perfect for beginners and intermediate developers.',
+                    emoji: '💻'
+                },
+                {
+                    title: 'Robotics Competition',
+                    date: 'February 5, 2025',
+                    time: '10:00 AM - 3:00 PM',
+                    location: 'Sports Complex',
+                    attendees: 60,
+                    description: 'Teams compete in a robotics challenge. Design, build, and program your robot to complete the given tasks.',
+                    emoji: '🤖'
+                },
+                {
+                    title: 'Startup Pitch Event',
+                    date: 'February 15, 2025',
+                    time: '4:00 PM - 6:00 PM',
+                    location: 'Main Auditorium',
+                    attendees: 100,
+                    description: 'Aspiring entrepreneurs pitch their startup ideas to investors and mentors. Network with like-minded innovators.',
+                    emoji: '🚀'
+                }
+            ],
+            si: [
+                {
+                    title: 'තාක්‍ෂණ වැඩමුශුකරණ: AI සහ Machine Learning',
+                    date: 'දෙසැම්බර් 15, 2024',
+                    time: '2:00 PM - 4:00 PM',
+                    location: 'නවෝත්පාදන ගබඩාව',
+                    attendees: 45,
+                    description: 'කර්මාන්ත විශේෂඥයින්ගෙන් AI සහ Machine Learning හි මූලික කරුණු ඉගෙන ගන්න.',
+                    emoji: '📚'
+                },
+                {
+                    title: 'නවෝත්පාදන අභියෝග 2024',
+                    date: 'දෙසැම්බර් 22, 2024',
+                    time: '9:00 AM - 5:00 PM',
+                    location: 'ප්‍රධාන ඉදිරිපත් ශාලාව',
+                    attendees: 120,
+                    description: 'ඔබගේ නවෝත්පාදනී අදහස් ප්‍රදර්ශනය කරන්න සහ ත්‍යාගවලට තරඟ කරන්න.',
+                    emoji: '🏆'
+                },
+                {
+                    title: 'තාක්‍ෂණ කතා: තාක්‍ෂණයේ අනාගතය',
+                    date: 'ජනවාරි 10, 2025',
+                    time: '3:00 PM - 4:30 PM',
+                    location: 'සෙමිනාර් ශාලාව',
+                    attendees: 80,
+                    description: 'කර්මාන්ත නායකයින් නැගී එන තාක්‍ෂණ සහ ඒවායේ සමාජයට ඇති බලපෑම සම්බන්ධයෙන් සාකච්ඡා කරයි.',
+                    emoji: '💬'
+                },
+                {
+                    title: 'වෙබ් සංවර්ධන වැඩමුශුකරණ',
+                    date: 'ජනවාරි 20, 2025',
+                    time: '2:00 PM - 4:00 PM',
+                    location: 'පරිගණක ගබඩාව',
+                    attendees: 35,
+                    description: 'React සහ Node.js භාවිතා කරමින් නවීන වෙබ් යෙදුම් ගොඩනඟන්න.',
+                    emoji: '💻'
+                },
+                {
+                    title: 'රොබෝටිකා තරඟ',
+                    date: 'පෙබරවාරි 5, 2025',
+                    time: '10:00 AM - 3:00 PM',
+                    location: 'ක්‍රීඩා සංකීර්ණ',
+                    attendees: 60,
+                    description: 'කණ්ඩායම් රොබෝටිකා අභියෝගයේ තරඟ කරයි. ඔබගේ රොබෝට් ඩිසේ කරන්න, ගොඩනඟන්න සහ ක්‍රමලේඛනය කරන්න.',
+                    emoji: '🤖'
+                },
+                {
+                    title: 'ස්ටාර්ටআප් පිච් ඉවෙන්ට්',
+                    date: 'පෙබරවාරි 15, 2025',
+                    time: '4:00 PM - 6:00 PM',
+                    location: 'ප්‍රධාන ඉදිරිපත් ශාලාව',
+                    attendees: 100,
+                    description: 'අභිලාෂී ව්‍යවසාය ිකයින් ඔවුන්ගේ ස්ටාර්ටআප් අදහස් ආයෝජකයින් සහ උපදේශකයින්ට පිච් කරයි.',
+                    emoji: '🚀'
+                }
+            ]
+        };
+
+        const translations = {
+            en: {
+                pageTitle: 'Upcoming Events',
+                pageDesc: 'Join us for exciting workshops, tech talks, and innovation challenges',
+                ctaTitle: 'Don\'t Miss Out!',
+                ctaText: 'Subscribe to our newsletter to get updates about upcoming events and exclusive offers.',
+                ctaBtn: 'Subscribe Now',
+                footerAbout: 'About',
+                footerContact: 'Contact',
+                copyright: '© 2024 H/Debarawewa Central College Innovation Association. All rights reserved.',
+                registerBtn: 'Register Now'
+            },
+            si: {
+                pageTitle: 'ඉදිරි ඉවෙන්ට්',
+                pageDesc: 'අපගේ සාතේ උද්‍යෝගී වැඩමුශුකරණ, තාක්‍ෂණ කතා සහ නවෝත්පාදන අභියෝගවලට එක්වන්න',
+                ctaTitle: 'මිස් නොකරන්න!',
+                ctaText: 'ඉදිරි ඉවෙන්ට් සහ සුවිශේෂ ඉදිරිපත් පිළිබඳ යාවත්කාලීනතා ලබා ගැනීමට අපගේ ලිපි ලැයිස්තුවට දායක වන්න.',
+                ctaBtn: 'දැන් දායක වන්න',
+                footerAbout: 'ගැන',
+                footerContact: 'සම්බන්ධතා',
+                copyright: '© 2024 හ/දෙබරවෙවා කේන්ද්‍රීය විද්‍යාලය නවෝත්පාදන සංගමය. සියලු අයිතිවාසිකම් සංරක්ෂිතයි.',
+                registerBtn: 'දැන් ලියාපදිංචි වන්න'
+            }
+        };
+
+        function renderEvents() {
+            const grid = document.getElementById('eventsGrid');
+            grid.innerHTML = '';
+            
+            events[currentLanguage].forEach(event => {
+                const card = document.createElement('div');
+                card.className = 'event-card';
+                card.innerHTML = `
+                    <div class="event-image">${event.emoji}</div>
+                    <div class="event-content">
+                        <div class="event-date">
+                            <i class="fas fa-calendar"></i>
+                            ${event.date}
+                        </div>
+                        <div class="event-time">
+                            <i class="fas fa-clock"></i>
+                            ${event.time}
+                        </div>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            ${event.location}
+                        </div>
+                        <div class="event-attendees">
+                            <i class="fas fa-users"></i>
+                            ${event.attendees} ${currentLanguage === 'en' ? 'Expected Attendees' : 'අපේක්ෂිත සහභාගිවරුන්'}
+                        </div>
+                        <h3>${event.title}</h3>
+                        <p class="event-description">${event.description}</p>
+                        <button class="btn">${translations[currentLanguage].registerBtn}</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            for (const [key, value] of Object.entries(translations[lang])) {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = value;
+                }
+            }
+
+            renderEvents();
+        }
+
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('hidden');
+        }
+
+        window.addEventListener('load', () => {
+            const buttons = document.querySelectorAll('.lang-btn');
+            if (buttons[0]) buttons[0].classList.add('active');
+            renderEvents();
+        });
+    </script>
+</body>
+</html>

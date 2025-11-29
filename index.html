@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H/Debarawewa Central College - Innovation Association</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #212529;
+            background-color: #f5f5f5;
+        }
+
+        /* Header Styling */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #4361ee;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #212529;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #f72585;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #f72585;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 8px;
+            background: #f0f0f0;
+            padding: 6px;
+            border-radius: 8px;
+        }
+
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn.active {
+            background: #4361ee;
+            color: white;
+        }
+
+        .lang-btn:hover {
+            color: #4361ee;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #212529;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 100vh;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f72585;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(247, 37, 133, 0.4);
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(247, 37, 133, 0.6);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 30px;
+            background: white;
+        }
+
+        .section h2 {
+            color: #4361ee;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .about-text h3 {
+            color: #4361ee;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            text-align: left;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border-top: 4px solid #4361ee;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #4361ee;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #212529;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* Events Grid */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .event-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #4361ee 0%, #f72585 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .event-content {
+            padding: 20px;
+        }
+
+        .event-date {
+            color: #f72585;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .event-card h3 {
+            color: #212529;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #212529 0%, #000 100%);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #4cc9f0;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-section a {
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4361ee;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #f72585;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+
+            .section h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-lightbulb" style="color: #f72585;"></i>
+                    <span>Innovation Club</span>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" onclick="changePage('home')">Home</a></li>
+                    <li><a href="about.html" onclick="changePage('about')">About</a></li>
+                    <li><a href="events.html" onclick="changePage('events')">Events</a></li>
+                    <li><a href="gallery.html" onclick="changePage('gallery')">Gallery</a></li>
+                    <li><a href="store.html" onclick="changePage('store')">Store</a></li>
+                    <li><a href="contact.html" onclick="changePage('contact')">Contact</a></li>
+                </ul>
+                <div class="language-switcher">
+                    <button class="lang-btn active" onclick="switchLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="switchLanguage('si')">සි</button>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 id="heroTitle">Innovation Association</h1>
+            <p id="heroSubtitle">H/Debarawewa Central College</p>
+            <p id="heroDesc">Empowering students to create, innovate, and transform ideas into reality</p>
+            <button class="btn" id="ctaBtn">Get Started</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 id="aboutTitle">About Us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 id="aboutHeading">About Our Club</h3>
+                    <p id="aboutText">We are a community of passionate students dedicated to fostering innovation and creativity. Our mission is to inspire the next generation of innovators, entrepreneurs, and tech leaders.</p>
+                </div>
+                <div class="about-image">
+                    <div style="width: 100%; height: 300px; background: linear-gradient(135deg, #4361ee 0%, #f72585 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                        👥
+                    </div>
+                </div>
+            </div>
+
+            <div class="features" id="features">
+                <div class="feature-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3 id="feature1Title">Creative Thinking</h3>
+                    <p id="feature1Desc">Develop innovative solutions</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3 id="feature2Title">Collaboration</h3>
+                    <p id="feature2Desc">Work together as a team</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3 id="feature3Title">Innovation</h3>
+                    <p id="feature3Desc">Transform ideas into reality</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3 id="feature4Title">Excellence</h3>
+                    <p id="feature4Desc">Achieve outstanding results</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="section" style="background: #f9f9f9;">
+        <div class="container">
+            <h2 id="eventsTitle">Upcoming Events</h2>
+            <p id="eventsDesc">Join us for exciting workshops, tech talks, and innovation challenges</p>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-image">📚</div>
+                    <div class="event-content">
+                        <div class="event-date">Dec 15, 2024</div>
+                        <h3 id="event1Title">Tech Workshop: AI & Machine Learning</h3>
+                        <button class="btn" style="width: 100%; margin-top: 15px;">Learn More</button>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-image">🏆</div>
+                    <div class="event-content">
+                        <div class="event-date">Dec 22, 2024</div>
+                        <h3 id="event2Title">Innovation Challenge 2024</h3>
+                        <button class="btn" style="width: 100%; margin-top: 15px;">Learn More</button>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-image">💬</div>
+                    <div class="event-content">
+                        <div class="event-date">Jan 10, 2025</div>
+                        <h3 id="event3Title">Tech Talk: Future of Technology</h3>
+                        <button class="btn" style="width: 100%; margin-top: 15px;">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section">
+        <div class="container">
+            <h2 id="galleryTitle">Gallery</h2>
+            <p id="galleryDesc">Explore our past events and projects</p>
+            <button class="btn" id="galleryBtn">View Gallery</button>
+        </div>
+    </section>
+
+    <!-- Store Section -->
+    <section class="section" style="background: linear-gradient(135deg, #f0f4ff 0%, #f0e6ff 100%);">
+        <div class="container">
+            <h2 id="storeTitle">Innovation Store</h2>
+            <p id="storeDesc">Support our club by purchasing exclusive merchandise</p>
+            <button class="btn" id="storeBtn">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <h2 id="contactTitle">Get in Touch</h2>
+            <p id="contactDesc">Have questions? We would love to hear from you!</p>
+            <button class="btn" id="contactBtn">Contact Us</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Home</h3>
+                    <p>H/Debarawewa Central College Innovation Association - Empowering students to innovate and create.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 id="footerAbout">About</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Achievements</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 id="footerContact">Contact</h3>
+                    <p>📍 Debarawewa, Sri Lanka</p>
+                    <p>📞 +94 (0) XXX XXXXXX</p>
+                    <p>📧 info@innovation.lk</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p id="copyright">© 2024 H/Debarawewa Central College Innovation Association. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLanguage = 'en';
+
+        const translations = {
+            en: {
+                heroTitle: 'Innovation Association',
+                heroSubtitle: 'H/Debarawewa Central College',
+                heroDesc: 'Empowering students to create, innovate, and transform ideas into reality',
+                ctaBtn: 'Get Started',
+                aboutTitle: 'About Us',
+                aboutHeading: 'About Our Club',
+                aboutText: 'We are a community of passionate students dedicated to fostering innovation and creativity. Our mission is to inspire the next generation of innovators, entrepreneurs, and tech leaders.',
+                feature1Title: 'Creative Thinking',
+                feature1Desc: 'Develop innovative solutions',
+                feature2Title: 'Collaboration',
+                feature2Desc: 'Work together as a team',
+                feature3Title: 'Innovation',
+                feature3Desc: 'Transform ideas into reality',
+                feature4Title: 'Excellence',
+                feature4Desc: 'Achieve outstanding results',
+                eventsTitle: 'Upcoming Events',
+                eventsDesc: 'Join us for exciting workshops, tech talks, and innovation challenges',
+                event1Title: 'Tech Workshop: AI & Machine Learning',
+                event2Title: 'Innovation Challenge 2024',
+                event3Title: 'Tech Talk: Future of Technology',
+                galleryTitle: 'Gallery',
+                galleryDesc: 'Explore our past events and projects',
+                galleryBtn: 'View Gallery',
+                storeTitle: 'Innovation Store',
+                storeDesc: 'Support our club by purchasing exclusive merchandise',
+                storeBtn: 'Shop Now',
+                contactTitle: 'Get in Touch',
+                contactDesc: 'Have questions? We would love to hear from you!',
+                contactBtn: 'Contact Us',
+                footerAbout: 'About',
+                footerContact: 'Contact',
+                copyright: '© 2024 H/Debarawewa Central College Innovation Association. All rights reserved.'
+            },
+            si: {
+                heroTitle: 'නවෝත්පාදන සංගමය',
+                heroSubtitle: 'හ/දෙබරවෙවා කේන්ද්‍රීය විද්‍යාලය',
+                heroDesc: 'ශිෂ්‍යයින්ට නිර්මාණ, නවෝත්පාදන සහ අදහස් යතාර්ථයකරණයට බලය දෙන්න',
+                ctaBtn: 'ආරම්භ කරන්න',
+                aboutTitle: 'ගැන',
+                aboutHeading: 'අපගේ සංගම ගැන',
+                aboutText: 'අපි නවෝත්පාදන සහ creativeness පෝෂණය කිරීමට කැපවූ උද්‍යෝගී ශිෂ්‍යයින්ගේ ප්‍රජාවක්. අපගේ ඉරණම නම් ඉදිරි පරපුරේ නවෝත්පාදකයින්, ව්‍යවසායිකයින් සහ තාක්‍ෂණ නායකයින්ට ප්‍රේරණා දීමයි.',
+                feature1Title: 'නිර්මාණශීලී චින්තනය',
+                feature1Desc: 'නව ඉදිරිපත්කරණ සංවර්ධනය කරන්න',
+                feature2Title: 'සහයෝගිතාවය',
+                feature2Desc: 'කණ්ඩායමක් ලෙස කටයුතු කරන්න',
+                feature3Title: 'නවෝත්පාදන',
+                feature3Desc: 'අදහස් යතාර්ථයකරණය කරන්න',
+                feature4Title: 'ශ්‍රේෂ්ඨත්වය',
+                feature4Desc: 'විශිෂ්ට ප්‍රතිඵල ඉටු කරන්න',
+                eventsTitle: 'ඉදිරි ඉවෙන්ට්',
+                eventsDesc: 'අපගේ සාතේ උද්‍යෝගී වැඩමුශුකරණ, තාක්‍ෂණ කතා සහ නවෝත්පාදන අභියෝගවලට එක්වන්න',
+                event1Title: 'තාක්‍ෂණ වැඩමුශුකරණ: AI සහ Machine Learning',
+                event2Title: 'නවෝත්පාදන අභියෝග 2024',
+                event3Title: 'තාක්‍ෂණ කතා: තාක්‍ෂණයේ අනාගතය',
+                galleryTitle: 'ගැලරිය',
+                galleryDesc: 'අපගේ පෙර ඉවෙන්ට් සහ ව්‍යාපෘති ගවේෂණ කරන්න',
+                galleryBtn: 'ගැලරිය බලන්න',
+                storeTitle: 'නවෝත්පාදන ගබඩාව',
+                storeDesc: 'අපගේ සංගමයට සහයෝගිතාවය දැක්වීමට සුවිශේෂ භාණ්ඩ ගිණුම් කරන්න',
+                storeBtn: 'දැන් ගිණුම් කරන්න',
+                contactTitle: 'අපට සම්බන්ධ වන්න',
+                contactDesc: 'ප්‍රශ්න තිබේද? අපි ඔබගේ කතාව අසීමට කැමැත්තෙමු!',
+                contactBtn: 'අපට සම්බන්ධ වන්න',
+                footerAbout: 'ගැන',
+                footerContact: 'සම්බන්ධතා',
+                copyright: '© 2024 හ/දෙබරවෙවා කේන්ද්‍රීය විද්‍යාලය නවෝත්පාදන සංගමය. සියලු අයිතිවාසිකම් සංරක්ෂිතයි.'
+            }
+        };
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update all text elements
+            for (const [key, value] of Object.entries(translations[lang])) {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = value;
+                }
+            }
+        }
+
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('hidden');
+        }
+
+        function changePage(page) {
+            // Navigation is handled by href
+        }
+
+        // Set initial language
+        window.addEventListener('load', () => {
+            const buttons = document.querySelectorAll('.lang-btn');
+            if (buttons[0]) buttons[0].classList.add('active');
+        });
+    </script>
+</body>
+</html>

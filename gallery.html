@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - H/Debarawewa Central College Innovation Association</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #212529;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #4361ee;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo i {
+            color: #f72585;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #212529;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f72585;
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 8px;
+            background: #f0f0f0;
+            padding: 6px;
+            border-radius: 8px;
+        }
+
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn.active {
+            background: #4361ee;
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #212529;
+        }
+
+        .section {
+            padding: 80px 30px;
+            background: white;
+        }
+
+        .section.hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f0e6ff 100%);
+            text-align: center;
+        }
+
+        .section.hero h1 {
+            color: #4361ee;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .section.hero p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .section h2 {
+            color: #4361ee;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            height: 250px;
+            background: linear-gradient(135deg, #4361ee 0%, #f72585 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item-title {
+            color: white;
+            font-weight: 600;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            position: relative;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            animation: slideIn 0.3s;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #f72585;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #4361ee 0%, #f72585 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            color: #4361ee;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-description {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        footer {
+            background: linear-gradient(135deg, #212529 0%, #000 100%);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #4cc9f0;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-section a {
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4361ee;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #f72585;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .section.hero h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Innovation Club</span>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="store.html">Store</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="language-switcher">
+                    <button class="lang-btn active" onclick="switchLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="switchLanguage('si')">සි</button>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="section hero">
+        <div class="container">
+            <h1 id="pageTitle">Gallery</h1>
+            <p id="pageDesc">Explore our past events and projects</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section">
+        <div class="container">
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-image" id="modalImage"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-description" id="modalDescription"></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Home</h3>
+                    <p>H/Debarawewa Central College Innovation Association - Empowering students to innovate and create.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 id="footerAbout">About</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Achievements</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 id="footerContact">Contact</h3>
+                    <p>📍 Debarawewa, Sri Lanka</p>
+                    <p>📞 +94 (0) XXX XXXXXX</p>
+                    <p>📧 info@innovation.lk</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p id="copyright">© 2024 H/Debarawewa Central College Innovation Association. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLanguage = 'en';
+
+        const galleryItems = {
+            en: [
+                {
+                    title: 'Innovation Workshop 2024',
+                    description: 'Students participated in an exciting workshop on emerging technologies and innovation strategies.',
+                    emoji: '🎓'
+                },
+                {
+                    title: 'Tech Hackathon',
+                    description: 'Teams competed in a 24-hour hackathon to develop innovative solutions for real-world problems.',
+                    emoji: '💻'
+                },
+                {
+                    title: 'Team Collaboration',
+                    description: 'Our talented team members working together on groundbreaking projects.',
+                    emoji: '👥'
+                },
+                {
+                    title: 'Project Showcase',
+                    description: 'Students showcased their innovative projects to judges and industry professionals.',
+                    emoji: '🏆'
+                },
+                {
+                    title: 'Robotics Lab',
+                    description: 'Advanced robotics equipment and projects developed by our club members.',
+                    emoji: '🤖'
+                },
+                {
+                    title: 'Startup Pitch Event',
+                    description: 'Entrepreneurs pitched their startup ideas to investors and mentors.',
+                    emoji: '🚀'
+                },
+                {
+                    title: 'Code Workshop',
+                    description: 'Hands-on coding workshop teaching web development and programming fundamentals.',
+                    emoji: '⌨️'
+                },
+                {
+                    title: 'AI & ML Session',
+                    description: 'Interactive session on Artificial Intelligence and Machine Learning applications.',
+                    emoji: '🧠'
+                }
+            ],
+            si: [
+                {
+                    title: 'නවෝත්පාදන වැඩමුශුකරණ 2024',
+                    description: 'ශිෂ්‍යයින් නැගී එන තාක්‍ෂණ සහ නවෝත්පාදන কৌশල පිළිබඳ උද්‍යෝගී වැඩමුශුකරණයට සහභාගී විය.',
+                    emoji: '🎓'
+                },
+                {
+                    title: 'තාක්‍ෂණ Hackathon',
+                    description: 'කණ්ඩායම් සැබෑ ලෝකයේ ගැටළු සඳහා නවෝත්පාදනී ඉදිරිපත්කරණ සංවර්ධනය කිරීමට 24-පැයෙ hackathon එකතුවේ තරඟ කළ.',
+                    emoji: '💻'
+                },
+                {
+                    title: 'කණ්ඩායම් සහයෝගිතාවය',
+                    description: 'අපගේ දක්ෂ කණ්ඩායම් සාමාජිකයින් අগ්‍රගාමී ව්‍යාපෘති මත කටයුතු කරයි.',
+                    emoji: '👥'
+                },
+                {
+                    title: 'ව්‍යාපෘති ප්‍රදර්ශනය',
+                    description: 'ශිෂ්‍යයින් ඔවුන්ගේ නවෝත්පාදනී ව්‍යාපෘති විනිසුරුවරුන් සහ කර්මාන්ත වෙළුන්ට ප්‍රදර්ශනය කළ.',
+                    emoji: '🏆'
+                },
+                {
+                    title: 'රොබෝටිකා ගබඩාව',
+                    description: 'අපගේ සංගම සාමාජිකයින් විසින් සංවර්ධිත උසස් රොබෝටිකා උපකරණ සහ ව්‍යාපෘති.',
+                    emoji: '🤖'
+                },
+                {
+                    title: 'ස්ටාර්ටআප් පිච් ඉවෙන්ට්',
+                    description: 'ව්‍යවසාය ිකයින් ඔවුන්ගේ ස්ටාර්ටআප් අදහස් ආයෝජකයින් සහ උපදේශකයින්ට පිච් කළ.',
+                    emoji: '🚀'
+                },
+                {
+                    title: 'කේතය වැඩමුශුකරණ',
+                    description: 'වෙබ් සංවර්ධන සහ ක්‍රමලේඛන මූලධර්ම ඉගැන්වීමේ ප්‍රායෝගික වැඩමුශුකරණ.',
+                    emoji: '⌨️'
+                },
+                {
+                    title: 'AI සහ ML සැසිය',
+                    description: 'කෘතිම බුද්ධිමත්තා සහ Machine Learning යෙදුම් පිළිබඳ ඉන්ටරැක්ටිව් සැසිය.',
+                    emoji: '🧠'
+                }
+            ]
+        };
+
+        const translations = {
+            en: {
+                pageTitle: 'Gallery',
+                pageDesc: 'Explore our past events and projects',
+                footerAbout: 'About',
+                footerContact: 'Contact',
+                copyright: '© 2024 H/Debarawewa Central College Innovation Association. All rights reserved.'
+            },
+            si: {
+                pageTitle: 'ගැලරිය',
+                pageDesc: 'අපගේ පෙර ඉවෙන්ට් සහ ව්‍යාපෘති ගවේෂණ කරන්න',
+                footerAbout: 'ගැන',
+                footerContact: 'සම්බන්ධතා',
+                copyright: '© 2024 හ/දෙබරවෙවා කේන්ද්‍රීය විද්‍යාලය නවෝත්පාදන සංගමය. සියලු අයිතිවාසිකම් සංරක්ෂිතයි.'
+            }
+        };
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+            
+            galleryItems[currentLanguage].forEach((item, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `
+                    <div style="font-size: 3rem;">${item.emoji}</div>
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-title">${item.title}</div>
+                    </div>
+                `;
+                galleryItem.onclick = () => openModal(index);
+                grid.appendChild(galleryItem);
+            });
+        }
+
+        function openModal(index) {
+            const item = galleryItems[currentLanguage][index];
+            document.getElementById('modalImage').textContent = item.emoji;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDescription').textContent = item.description;
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            for (const [key, value] of Object.entries(translations[lang])) {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = value;
+                }
+            }
+
+            renderGallery();
+        }
+
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('hidden');
+        }
+
+        window.addEventListener('load', () => {
+            const buttons = document.querySelectorAll('.lang-btn');
+            if (buttons[0]) buttons[0].classList.add('active');
+            renderGallery();
+        });
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

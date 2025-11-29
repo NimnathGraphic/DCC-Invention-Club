@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - H/Debarawewa Central College Innovation Association</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #212529;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #4361ee;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo i {
+            color: #f72585;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #212529;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f72585;
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 8px;
+            background: #f0f0f0;
+            padding: 6px;
+            border-radius: 8px;
+        }
+
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn.active {
+            background: #4361ee;
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #212529;
+        }
+
+        .section {
+            padding: 80px 30px;
+            background: white;
+        }
+
+        .section.hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f0e6ff 100%);
+            text-align: center;
+        }
+
+        .section.hero h1 {
+            color: #4361ee;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .section.hero p {
+            color: #666;
+            font-size: 1.3rem;
+        }
+
+        .section h2 {
+            color: #4361ee;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .mission-card, .vision-card {
+            padding: 40px;
+            border-radius: 15px;
+            border-left: 5px solid #4361ee;
+        }
+
+        .mission-card {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f0ff 100%);
+        }
+
+        .vision-card {
+            background: linear-gradient(135deg, #f0e6ff 0%, #f0d9ff 100%);
+        }
+
+        .mission-card h3, .vision-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #4361ee;
+        }
+
+        .mission-card p, .vision-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .value-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border-top: 4px solid #4361ee;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .value-card h3 {
+            color: #212529;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .value-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .team-member .avatar {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .team-member h3 {
+            color: #212529;
+            margin-bottom: 5px;
+        }
+
+        .team-member p {
+            color: #f72585;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 30px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: white;
+            color: #4361ee;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #212529 0%, #000 100%);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #4cc9f0;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-section a {
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4361ee;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #f72585;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .section.hero h1 {
+                font-size: 2rem;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Innovation Club</span>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="store.html">Store</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="language-switcher">
+                    <button class="lang-btn active" onclick="switchLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="switchLanguage('si')">සි</button>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="section hero">
+        <div class="container">
+            <h1 id="pageTitle">About Our Innovation Association</h1>
+            <p id="pageSubtitle">H/Debarawewa Central College</p>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="section">
+        <div class="container">
+            <div class="mission-vision">
+                <div class="mission-card">
+                    <h3 id="missionTitle">Our Mission</h3>
+                    <p id="missionText">To inspire and empower students to think creatively, collaborate effectively, and transform innovative ideas into tangible solutions that benefit our school and community.</p>
+                </div>
+                <div class="vision-card">
+                    <h3 id="visionTitle">Our Vision</h3>
+                    <p id="visionText">To be a leading innovation hub where students develop entrepreneurial mindsets, technical skills, and leadership qualities to become future innovators and changemakers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="section" style="background: #f9f9f9;">
+        <div class="container">
+            <h2 id="valuesTitle">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <h3 id="value1Title">Innovation</h3>
+                    <p id="value1Desc">We embrace creative thinking and encourage bold ideas</p>
+                </div>
+                <div class="value-card">
+                    <h3 id="value2Title">Collaboration</h3>
+                    <p id="value2Desc">We believe in the power of teamwork and diverse perspectives</p>
+                </div>
+                <div class="value-card">
+                    <h3 id="value3Title">Excellence</h3>
+                    <p id="value3Desc">We strive for the highest quality in everything we do</p>
+                </div>
+                <div class="value-card">
+                    <h3 id="value4Title">Integrity</h3>
+                    <p id="value4Desc">We act with honesty and strong moral principles</p>
+                </div>
+                <div class="value-card">
+                    <h3 id="value5Title">Impact</h3>
+                    <p id="value5Desc">We focus on creating meaningful change in our community</p>
+                </div>
+                <div class="value-card">
+                    <h3 id="value6Title">Growth</h3>
+                    <p id="value6Desc">We continuously learn and develop our skills</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="section">
+        <div class="container">
+            <h2 id="teamTitle">Our Leadership Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="avatar">👨‍💼</div>
+                    <h3 id="member1Name">President</h3>
+                    <p id="member1Role">Club President</p>
+                    <button class="btn" style="width: 100%;" id="profileBtn">View Profile</button>
+                </div>
+                <div class="team-member">
+                    <div class="avatar">👩‍💼</div>
+                    <h3 id="member2Name">Vice President</h3>
+                    <p id="member2Role">Vice President</p>
+                    <button class="btn" style="width: 100%;" id="profileBtn2">View Profile</button>
+                </div>
+                <div class="team-member">
+                    <div class="avatar">👨‍💼</div>
+                    <h3 id="member3Name">Secretary</h3>
+                    <p id="member3Role">Secretary</p>
+                    <button class="btn" style="width: 100%;" id="profileBtn3">View Profile</button>
+                </div>
+                <div class="team-member">
+                    <div class="avatar">👩‍💼</div>
+                    <h3 id="member4Name">Treasurer</h3>
+                    <p id="member4Role">Treasurer</p>
+                    <button class="btn" style="width: 100%;" id="profileBtn4">View Profile</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 id="ctaTitle">Join Our Community</h2>
+            <p id="ctaText">Be part of something amazing. Join us and start your innovation journey today!</p>
+            <button class="btn" id="ctaBtn">Get Started</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Home</h3>
+                    <p>H/Debarawewa Central College Innovation Association - Empowering students to innovate and create.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 id="footerAbout">About</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Achievements</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 id="footerContact">Contact</h3>
+                    <p>📍 Debarawewa, Sri Lanka</p>
+                    <p>📞 +94 (0) XXX XXXXXX</p>
+                    <p>📧 info@innovation.lk</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p id="copyright">© 2024 H/Debarawewa Central College Innovation Association. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLanguage = 'en';
+
+        const translations = {
+            en: {
+                pageTitle: 'About Our Innovation Association',
+                pageSubtitle: 'H/Debarawewa Central College',
+                missionTitle: 'Our Mission',
+                missionText: 'To inspire and empower students to think creatively, collaborate effectively, and transform innovative ideas into tangible solutions that benefit our school and community.',
+                visionTitle: 'Our Vision',
+                visionText: 'To be a leading innovation hub where students develop entrepreneurial mindsets, technical skills, and leadership qualities to become future innovators and changemakers.',
+                valuesTitle: 'Our Core Values',
+                value1Title: 'Innovation',
+                value1Desc: 'We embrace creative thinking and encourage bold ideas',
+                value2Title: 'Collaboration',
+                value2Desc: 'We believe in the power of teamwork and diverse perspectives',
+                value3Title: 'Excellence',
+                value3Desc: 'We strive for the highest quality in everything we do',
+                value4Title: 'Integrity',
+                value4Desc: 'We act with honesty and strong moral principles',
+                value5Title: 'Impact',
+                value5Desc: 'We focus on creating meaningful change in our community',
+                value6Title: 'Growth',
+                value6Desc: 'We continuously learn and develop our skills',
+                teamTitle: 'Our Leadership Team',
+                member1Name: 'President',
+                member1Role: 'Club President',
+                member2Name: 'Vice President',
+                member2Role: 'Vice President',
+                member3Name: 'Secretary',
+                member3Role: 'Secretary',
+                member4Name: 'Treasurer',
+                member4Role: 'Treasurer',
+                ctaTitle: 'Join Our Community',
+                ctaText: 'Be part of something amazing. Join us and start your innovation journey today!',
+                ctaBtn: 'Get Started',
+                footerAbout: 'About',
+                footerContact: 'Contact',
+                copyright: '© 2024 H/Debarawewa Central College Innovation Association. All rights reserved.'
+            },
+            si: {
+                pageTitle: 'අපගේ නවෝත්පාදන සංගමය ගැන',
+                pageSubtitle: 'හ/දෙබරවෙවා කේන්ද්‍රීය විද්‍යාලය',
+                missionTitle: 'අපගේ ඉරණම',
+                missionText: 'ශිෂ්‍යයින්ට නිර්මාණශීලීව සිතීමට, කර්යකරව සහයෝගිතා කිරීමට සහ නවෝත්පාදනී අදහස් අපගේ පාසල සහ ප්‍රජාවට ප්‍රතිලාභ දෙන ස්පර්ශකරණීය ඉදිරිපත්කරණයට පරිවර්තනය කිරීමට ඉවහල් කිරීම.',
+                visionTitle: 'අපගේ දෘෂ්ටිකෝණ',
+                visionText: 'ශිෂ්‍යයින් ව්‍යවසාය ිකමනා සිතුවිලි, තාක්‍ෂණ කුසලතා සහ නායකත්ව ගුණාංග සංවර්ධනය කරන ප්‍රමුඛ නවෝත්පාදන කේන්ද්‍රය වීම.',
+                valuesTitle: 'අපගේ මූලික අගයන්',
+                value1Title: 'නවෝත්පාදන',
+                value1Desc: 'අපි නිර්මාණශීලී චින්තනය සහ담ු අදහස් දිරිමත් කරමු',
+                value2Title: 'සහයෝගිතාවය',
+                value2Desc: 'අපි කණ්ඩායම් කර්ම සහ විවිධ දෘෂ්ටිකෝණවල ශක්තිය විශ්වාස කරමු',
+                value3Title: 'ශ්‍රේෂ්ඨත්වය',
+                value3Desc: 'අපි කරන සෑම දෙයෙහිම ඉහළම ගුණාත්මකතාව උත්සාහ කරමු',
+                value4Title: '誠實性',
+                value4Desc: 'අපි ඇත්ත සහ ශක්තිමත් සදාචාර මූලධර්ම සමඟ ක්‍රියා කරමු',
+                value5Title: 'প্রভাব',
+                value5Desc: 'අපි අපගේ ප්‍රජාවේ අර්ථවත් වෙනස්කම් සෑදීම කෙරෙහි අවධානය යොමු කරමු',
+                value6Title: 'වර්ධනය',
+                value6Desc: 'අපි අපගේ කුසලතා ක්‍රමාගත ඉගෙන ගනිමු සහ සංවර්ධනය කරමු',
+                teamTitle: 'අපගේ නායකත්ව කණ්ඩායම',
+                member1Name: 'ජනාධිපතිවරයා',
+                member1Role: 'සංගම ජනාධිපතිවරයා',
+                member2Name: 'උපජනාධිපතිවරයා',
+                member2Role: 'උපජනාධිපතිවරයා',
+                member3Name: 'ලේකම්',
+                member3Role: 'ලේකම්',
+                member4Name: 'කෝෂ්ඨාධිකාරී',
+                member4Role: 'කෝෂ්ඨාධිකාරී',
+                ctaTitle: 'අපගේ ප්‍රජාවට එක්වන්න',
+                ctaText: 'අසාධාරණ දෙයක් කොටස් වන්න. අපට එක්වන්න සහ අද ඔබගේ නවෝත්පාදන ගමන ආරම්භ කරන්න!',
+                ctaBtn: 'ආරම්භ කරන්න',
+                footerAbout: 'ගැන',
+                footerContact: 'සම්බන්ධතා',
+                copyright: '© 2024 හ/දෙබරවෙවා කේන්ද්‍රීය විද්‍යාලය නවෝත්පාදන සංගමය. සියලු අයිතිවාසිකම් සංරක්ෂිතයි.'
+            }
+        };
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            for (const [key, value] of Object.entries(translations[lang])) {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = value;
+                }
+            }
+        }
+
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('hidden');
+        }
+
+        window.addEventListener('load', () => {
+            const buttons = document.querySelectorAll('.lang-btn');
+            if (buttons[0]) buttons[0].classList.add('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store - H/Debarawewa Central College Innovation Association</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #212529;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #4361ee;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo i {
+            color: #f72585;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #212529;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f72585;
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 8px;
+            background: #f0f0f0;
+            padding: 6px;
+            border-radius: 8px;
+        }
+
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn.active {
+            background: #4361ee;
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #212529;
+        }
+
+        .section {
+            padding: 80px 30px;
+            background: white;
+        }
+
+        .section.hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f0e6ff 100%);
+            text-align: center;
+        }
+
+        .section.hero h1 {
+            color: #4361ee;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .section.hero p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .cart-info {
+            background: #e8f0ff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 20px;
+            color: #4361ee;
+            font-weight: 600;
+        }
+
+        .section h2 {
+            color: #4361ee;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #4361ee 0%, #f72585 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-name {
+            color: #212529;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 3px;
+        }
+
+        .star {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+
+        .star.empty {
+            color: #ddd;
+        }
+
+        .product-price {
+            color: #4361ee;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .btn-add {
+            background: #4361ee;
+            color: white;
+        }
+
+        .btn-add:hover {
+            background: #3a0ca3;
+            transform: translateY(-2px);
+        }
+
+        .btn-remove {
+            background: #f72585;
+            color: white;
+        }
+
+        .btn-remove:hover {
+            background: #d60a6f;
+            transform: translateY(-2px);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 30px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .btn-checkout {
+            background: white;
+            color: #4361ee;
+            padding: 12px 30px;
+            display: inline-block;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .btn-checkout:hover {
+            background: #f0f0f0;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #212529 0%, #000 100%);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: #4cc9f0;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-section a {
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4361ee;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #f72585;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .section.hero h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Innovation Club</span>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="store.html">Store</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="language-switcher">
+                    <button class="lang-btn active" onclick="switchLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="switchLanguage('si')">සි</button>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="section hero">
+        <div class="container">
+            <h1 id="pageTitle">Innovation Store</h1>
+            <p id="pageDesc">Support our club by purchasing exclusive merchandise</p>
+            <div class="cart-info">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+                <span id="cartLabel">items in cart</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="ctaSection" style="display: none;">
+        <div class="container">
+            <h2 id="ctaTitle">Ready to Checkout?</h2>
+            <p id="ctaText">Proceed to secure payment to complete your purchase.</p>
+            <button class="btn-checkout" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Home</h3>
+                    <p>H/Debarawewa Central College Innovation Association - Empowering students to innovate and create.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 id="footerAbout">About</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Achievements</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 id="footerContact">Contact</h3>
+                    <p>📍 Debarawewa, Sri Lanka</p>
+                    <p>📞 +94 (0) XXX XXXXXX</p>
+                    <p>📧 info@innovation.lk</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p id="copyright">© 2024 H/Debarawewa Central College Innovation Association. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLanguage = 'en';
+        let cart = [];
+
+        const products = {
+            en: [
+                { id: 1, name: 'Innovation Club T-Shirt', price: 'Rs. 1,500', rating: 4.5, reviews: 24, emoji: '👕' },
+                { id: 2, name: 'Innovation Club Hoodie', price: 'Rs. 2,500', rating: 4.8, reviews: 32, emoji: '🧥' },
+                { id: 3, name: 'Innovation Club Cap', price: 'Rs. 800', rating: 4.3, reviews: 18, emoji: '🧢' },
+                { id: 4, name: 'Innovation Club Mug', price: 'Rs. 500', rating: 4.6, reviews: 15, emoji: '☕' },
+                { id: 5, name: 'Innovation Club Sticker Pack', price: 'Rs. 300', rating: 4.4, reviews: 22, emoji: '🏷️' },
+                { id: 6, name: 'Innovation Club Water Bottle', price: 'Rs. 1,200', rating: 4.7, reviews: 28, emoji: '🧴' }
+            ],
+            si: [
+                { id: 1, name: 'නවෝත්පාදන සංගම T-Shirt', price: 'Rs. 1,500', rating: 4.5, reviews: 24, emoji: '👕' },
+                { id: 2, name: 'නවෝත්පාදන සංගම Hoodie', price: 'Rs. 2,500', rating: 4.8, reviews: 32, emoji: '🧥' },
+                { id: 3, name: 'නවෝත්පාදන සංගම Cap', price: 'Rs. 800', rating: 4.3, reviews: 18, emoji: '🧢' },
+                { id: 4, name: 'නවෝත්පාදන සංගම Mug', price: 'Rs. 500', rating: 4.6, reviews: 15, emoji: '☕' },
+                { id: 5, name: 'නවෝත්පාදන සංගම Sticker Pack', price: 'Rs. 300', rating: 4.4, reviews: 22, emoji: '🏷️' },
+                { id: 6, name: 'නවෝත්පාදන සංගම Water Bottle', price: 'Rs. 1,200', rating: 4.7, reviews: 28, emoji: '🧴' }
+            ]
+        };
+
+        const translations = {
+            en: {
+                pageTitle: 'Innovation Store',
+                pageDesc: 'Support our club by purchasing exclusive merchandise',
+                cartLabel: 'items in cart',
+                addBtn: 'Add to Cart',
+                removeBtn: 'Remove from Cart',
+                ctaTitle: 'Ready to Checkout?',
+                ctaText: 'Proceed to secure payment to complete your purchase.',
+                checkoutBtn: 'Proceed to Checkout',
+                footerAbout: 'About',
+                footerContact: 'Contact',
+                copyright: '© 2024 H/Debarawewa Central College Innovation Association. All rights reserved.'
+            },
+            si: {
+                pageTitle: 'නවෝත්පාදන ගබඩාව',
+                pageDesc: 'අපගේ සංගමයට සහයෝගිතාවය දැක්වීමට සුවිශේෂ භාණ්ඩ ගිණුම් කරන්න',
+                cartLabel: 'cart එකතුවේ items',
+                addBtn: 'Cart එකතුවට එකතු කරන්න',
+                removeBtn: 'Cart එකතුවෙන් ඉවත් කරන්න',
+                ctaTitle: 'පිරිවිතුරු කිරීමට සූදානම්ද?',
+                ctaText: 'ඔබගේ ගිණුම් සම්පූර්ණ කිරීමට සුරක්ෂිත ගෙවීමට ඉදිරියට යන්න.',
+                checkoutBtn: 'පිරිවිතුරු කිරීමට ඉදිරියට යන්න',
+                footerAbout: 'ගැන',
+                footerContact: 'සම්බන්ධතා',
+                copyright: '© 2024 හ/දෙබරවෙවා කේන්ද්‍රීය විද්‍යාලය නවෝත්පාදන සංගමය. සියලු අයිතිවාසිකම් සංරක්ෂිතයි.'
+            }
+        };
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            products[currentLanguage].forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                const stars = Array(5).fill(0).map((_, i) => 
+                    `<span class="star ${i < Math.floor(product.rating) ? '' : 'empty'}">★</span>`
+                ).join('');
+                
+                const isInCart = cart.includes(product.id);
+                
+                card.innerHTML = `
+                    <div class="product-image">${product.emoji}</div>
+                    <div class="product-content">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-rating">
+                            <div class="stars">${stars}</div>
+                            <span style="color: #666; font-size: 0.9rem;">(${product.reviews})</span>
+                        </div>
+                        <div class="product-price">${product.price}</div>
+                        <button class="btn ${isInCart ? 'btn-remove' : 'btn-add'}" onclick="toggleCart(${product.id})">
+                            ${isInCart ? translations[currentLanguage].removeBtn : translations[currentLanguage].addBtn}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleCart(productId) {
+            if (cart.includes(productId)) {
+                cart = cart.filter(id => id !== productId);
+            } else {
+                cart.push(productId);
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            document.getElementById('cartCount').textContent = cart.length;
+            
+            const ctaSection = document.getElementById('ctaSection');
+            if (cart.length > 0) {
+                ctaSection.style.display = 'block';
+            } else {
+                ctaSection.style.display = 'none';
+            }
+            
+            renderProducts();
+        }
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            for (const [key, value] of Object.entries(translations[lang])) {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = value;
+                }
+            }
+
+            renderProducts();
+        }
+
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('hidden');
+        }
+
+        window.addEventListener('load', () => {
+            const buttons = document.querySelectorAll('.lang-btn');
+            if (buttons[0]) buttons[0].classList.add('active');
+            renderProducts();
+        });
+    </script>
+</body>
+</html>
